@@ -1,11 +1,7 @@
 import React from "react"
 
-interface CustomFilterProps {
-  title: string
-}
-
-const CustomFilter: React.FC<CustomFilterProps> = ({ title }) => {
-  return <div>{title}</div>
+const CustomFilter = () => {
+  return <div></div>
 }
 
 export default CustomFilter

@@ -4,6 +4,8 @@ import { SearchManufacturer } from "./"
 
 const SearchBar = () => {
   const [manufacturer, setManufacturer] = useState("")
+  console.log(manufacturer)
+
   const handleSearch = () => {}
   return (
     <form className="searchbar" onSubmit={handleSearch}>

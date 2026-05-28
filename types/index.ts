@@ -5,9 +5,27 @@ export interface CustomButtonProps {
   containerStyles?: string
   handleClick?: MouseEventHandler<HTMLButtonElement>
   btnType?: "button" | "submit"
+  textStyles?: string
+  rightIcon?: string
+  isDisabled?: boolean
 }
 
 export interface SearchManuFacturerProps {
   manufacturer: string
   setManuFacturer: (manufacturer: string | null) => void
+}
+
+export interface CarProps {
+  city_mpg: string
+  class: string
+  combination_mpg: string
+  cylinders: number
+  displacement: number
+  drive: string
+  fuel_type: string
+  highway_mpg: string
+  make: string
+  model: string
+  transmission: string
+  year: number
 }
