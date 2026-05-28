@@ -1,10 +1,8 @@
 import { Hero, SearchBar, CustomFilter } from "@/components"
 
-import Image from "next/image"
-
 export default function Home() {
   return (
-    <main className="overflow-hidden">
+    <main className="overflow-visible">
       <Hero />
       <div className="mt-12 padding-x padding-y max-width" id="discover">
         <div className="home__text-container">

@@ -10,7 +10,7 @@ const SearchBar = () => {
       <div className="searchbar__item">
         <SearchManufacturer
           manufacturer={manufacturer}
-          setManufacturer={setManufacturer}
+          setManuFacturer={(value) => setManufacturer(value || "")}
         />
       </div>
     </form>
