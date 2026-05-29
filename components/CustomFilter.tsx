@@ -1,7 +1,7 @@
 import React from "react"
 
 const CustomFilter = () => {
-  return <div></div>
+  return <div>CustomFilter</div>
 }
 
 export default CustomFilter
