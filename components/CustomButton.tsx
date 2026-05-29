@@ -16,7 +16,7 @@ const CustomButton = ({
       <button
         disabled={false}
         type={btnType || "button"}
-        className={`custom-btn cursor-pointer ${containerStyles}`}
+        className={`custom-btn cursor-pointer w-full flex justify-center items-center ${containerStyles}`}
         onClick={handleClick}
       >
         <span className={`flex-1 ${textStyles}`}>{title}</span>
