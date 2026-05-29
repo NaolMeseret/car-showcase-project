@@ -16,10 +16,8 @@ const CustomButton = ({
       <button
         disabled={false}
         type={btnType || "button"}
-        className={`custom-btn ${containerStyles}`}
-        onClick={() => {
-          handleClick
-        }}
+        className={`custom-btn cursor-pointer ${containerStyles}`}
+        onClick={handleClick}
       >
         <span className={`flex-1 ${textStyles}`}>{title}</span>
         {rightIcon && (
