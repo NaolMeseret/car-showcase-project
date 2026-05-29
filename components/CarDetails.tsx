@@ -10,15 +10,15 @@ interface CarDetailsProps {
 const CarDetails = ({ isOpen, closeModal, car }: CarDetailsProps) => {
   if (!isOpen) return null
 
-  // const carSpecs = Object.entries(car)
-
   return (
-    <div className="absolute inset-0 z-10 bg-white rounded-2xl p-4 overflow-y-auto flex flex-col gap-3 mt-10">
+    // Positioned relative to the card, expands downward with auto height
+    // left-0 right-0 top-0 so it starts at the card top and grows as needed
+    <div className="absolute left-0 right-0 top-0 z-20 bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden p-6">
       {/* Close button */}
       <button
         type="button"
         onClick={closeModal}
-        className="absolute top-2 right-2 p-1.5 bg-white hover:bg-blue-100 rounded-full transition-colors z-100"
+        className="absolute top-3 right-3 z-30 p-1.5 bg-white/80 backdrop-blur-sm rounded-full shadow-md transition-all hover:scale-110 w-fit"
       >
         <Image
           src="/close.svg"
@@ -29,15 +29,54 @@ const CarDetails = ({ isOpen, closeModal, car }: CarDetailsProps) => {
         />
       </button>
 
-      {/* Hero image */}
-      <div className="relative w-full h-28 bg-linear-to-br from-blue-400 to-blue-700 rounded-xl overflow-hidden">
+      {/* Hero image — blue gradient banner */}
+      <div className="relative w-full h-36 bg-linear-to-br from-blue-500 to-blue-700 shrink-0">
         <Image
           src="/hero.png"
           alt={`${car.make} ${car.model}`}
           fill
           priority
-          className="object-contain"
+          className="object-contain p-2"
         />
+      </div>
+
+      {/* Thumbnails */}
+      <div className="flex gap-2 px-4 py-3 bg-white">
+        {[1, 2, 3].map((i) => (
+          <div
+            key={i}
+            className={`flex-1 relative h-16 rounded-lg overflow-hidden bg-sky-50 border-2 ${
+              i === 1 ? "border-blue-500" : "border-transparent"
+            }`}
+          >
+            <Image
+              src="/hero.png"
+              alt={`view ${i}`}
+              fill
+              className="object-contain p-1"
+            />
+          </div>
+        ))}
+      </div>
+
+      {/* Specs */}
+      <div className="flex flex-col px-4 pb-4 gap-2">
+        <h2 className="font-bold text-lg capitalize text-gray-900">
+          {car.make} {car.model}
+        </h2>
+
+        <div className="flex flex-col divide-y divide-gray-100">
+          {Object.entries(car).map(([key, value]) => (
+            <div key={key} className="flex justify-between items-center py-2">
+              <span className="text-xs text-gray-400 capitalize">
+                {key.split("_").join(" ")}
+              </span>
+              <span className="text-xs font-semibold text-gray-800 capitalize">
+                {String(value)}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   )

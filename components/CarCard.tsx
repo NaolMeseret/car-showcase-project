@@ -14,7 +14,7 @@ const CarCard = ({ car }: CarCardProps) => {
   const [isOpen, setIsOpen] = useState(false)
   const carRent = calculateCarRent(city_mpg, year)
   return (
-    <div className="car-card group relative overflow-hidden rounded-xl border-2 border-transparent hover:border-primary-blue transition-all duration-300 cursor-pointer">
+    <div className="car-card group relative overflow-visible rounded-xl border-2 border-transparent hover:border-primary-blue transition-all duration-300 cursor-pointer">
       <div className="car-card__content">
         <h2 className="car-card__content-title">
           {make} {model}
