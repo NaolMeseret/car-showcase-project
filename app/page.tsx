@@ -20,7 +20,7 @@ export default async function Home() {
             <CustomFilter />
           </div>
         </div>
-
+        {/* CAR CARD SECTION */}
         {!isDataEmpty ? (
           <section>
             <div className="home__cars-wrapper">

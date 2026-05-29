@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { CarProps } from "@/types"
+import { generateCarImageUrl } from "@/utils"
 
 interface CarDetailsProps {
   isOpen: boolean
@@ -13,7 +14,7 @@ const CarDetails = ({ isOpen, closeModal, car }: CarDetailsProps) => {
   return (
     // Positioned relative to the card, expands downward with auto height
     // left-0 right-0 top-0 so it starts at the card top and grows as needed
-    <div className="absolute left-0 right-0 top-0 z-20 bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden p-6">
+    <div className="absolute left-0 right-0 top-0 z-20 bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden">
       {/* Close button */}
       <button
         type="button"
@@ -32,7 +33,7 @@ const CarDetails = ({ isOpen, closeModal, car }: CarDetailsProps) => {
       {/* Hero image — blue gradient banner */}
       <div className="relative w-full h-36 bg-linear-to-br from-blue-500 to-blue-700 shrink-0">
         <Image
-          src="/hero.png"
+          src={generateCarImageUrl(car)}
           alt={`${car.make} ${car.model}`}
           fill
           priority
@@ -50,7 +51,7 @@ const CarDetails = ({ isOpen, closeModal, car }: CarDetailsProps) => {
             }`}
           >
             <Image
-              src="/hero.png"
+              src={generateCarImageUrl(car, "24")}
               alt={`view ${i}`}
               fill
               className="object-contain p-1"
