@@ -1,8 +1,16 @@
 import { Hero, SearchBar, CustomFilter, CarCard } from "@/components"
 import { fetchCars } from "@/utils"
+import HomeProps from "@/types"
 
-export default async function Home() {
-  const allCars = await fetchCars()
+export default async function Home({ searchParams }: HomeProps) {
+  // const allCars = await fetchCars()
+  const allCars = await fetchCars({
+    manufacturer: searchParams.manufacturer || "",
+    year: searchParams.year || 2022,
+    model: searchParams.model || "",
+    limit: searchParams.limit || 10,
+    fuel: searchParams.fuel || "",
+  })
 
   const isDataEmpty = !Array.isArray(allCars) || allCars.length < 0 || !allCars
   return (

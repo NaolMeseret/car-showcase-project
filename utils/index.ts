@@ -1,6 +1,25 @@
-import { CarProps } from "@/types"
-
+import { CarProps, FilterProps } from "@/types"
+/*
 export async function fetchCars() {
+  const headers = {
+    "x-rapidapi-key": "f7c6debef0msh3939695d1eb2a55p1cb241jsne14115daf27d",
+    "x-rapidapi-host": "cars-by-api-ninjas.p.rapidapi.com",
+    "Content-Type": "application/json",
+  }
+  // by default its GET request(method)
+  const response = await fetch(
+    "https://cars-by-api-ninjas.p.rapidapi.com/v1/cars?model=carrera",
+    {
+      headers: headers,
+    },
+  )
+  const result = await response.json()
+  return result
+}
+  */
+
+export async function fetchCars({ filters }: FilterProps) {
+  const { manufacturer, year, model, limit, fuel } = filters
   const headers = {
     "x-rapidapi-key": "f7c6debef0msh3939695d1eb2a55p1cb241jsne14115daf27d",
     "x-rapidapi-host": "cars-by-api-ninjas.p.rapidapi.com",
