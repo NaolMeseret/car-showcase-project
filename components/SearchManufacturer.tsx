@@ -30,26 +30,26 @@ const SearchManufacturer = ({
         onChange={(value) => setManuFacturer(value || "")}
       >
         <div className="relative w-full">
-          <div className="relative w-full cursor-default overflow-visible rounded-lg bg-white text-left shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:ring-offset-2 focus-visible:ring-offset-teal-300 sm:text-sm">
-            {/* Button for the combobox. Click on the icon to see the complete dropdown */}
-            <Combobox.Button className="absolute top-[14px]">
-              <Image
-                src="/car-logo.svg"
-                width={20}
-                height={20}
-                className="ml-4"
-                alt="car logo"
-              />
-            </Combobox.Button>
-
-            {/* Input field for searching */}
-            <Combobox.Input
-              className="search-manufacturer__input"
-              displayValue={(item: string) => item}
-              onChange={(event) => setQuery(event.target.value)} // Update the search query when the input changes
-              placeholder="Volkswagen..."
+          {/* <div className="relative w-full cursor-default overflow-visible rounded-lg bg-white text-left shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:ring-offset-2 focus-visible:ring-offset-teal-300 sm:text-sm"> */}
+          {/* Button for the combobox. Click on the icon to see the complete dropdown */}
+          <Combobox.Button className="absolute top-[14px]">
+            <Image
+              src="/car-logo.svg"
+              width={20}
+              height={20}
+              className="ml-4"
+              alt="car logo"
             />
-          </div>
+          </Combobox.Button>
+
+          {/* Input field for searching */}
+          <Combobox.Input
+            className="search-manufacturer__input"
+            displayValue={(item: string) => item}
+            onChange={(event) => setQuery(event.target.value)} // Update the search query when the input changes
+            placeholder="Volkswagen..."
+          />
+          {/* </div> */}
           {/* Transition for displaying the options */}
           <Transition
             as={Fragment} // group multiple elements without introducing an additional DOM node i.e., <></>
