@@ -1,6 +1,6 @@
 import { Hero, SearchBar, CustomFilter, CarCard } from "@/components"
+import { HomeProps } from "@/types"
 import { fetchCars } from "@/utils"
-import HomeProps from "@/types"
 
 export default async function Home({ searchParams }: HomeProps) {
   // const allCars = await fetchCars()

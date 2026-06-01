@@ -18,7 +18,7 @@ export async function fetchCars() {
 }
   */
 
-export async function fetchCars({ filters }: FilterProps) {
+export async function fetchCars(filters: FilterProps) {
   const { manufacturer, year, model, limit, fuel } = filters
   const headers = {
     "x-rapidapi-key": "f7c6debef0msh3939695d1eb2a55p1cb241jsne14115daf27d",
@@ -27,7 +27,7 @@ export async function fetchCars({ filters }: FilterProps) {
   }
   // by default its GET request(method)
   const response = await fetch(
-    "https://cars-by-api-ninjas.p.rapidapi.com/v1/cars?model=carrera",
+    `https://cars-by-api-ninjas.p.rapidapi.com/v1/cars?make=${manufacturer}&model=${model}&year=${year}&fuel_type=${fuel}&limit=${limit}`,
     {
       headers: headers,
     },
