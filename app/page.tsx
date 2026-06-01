@@ -2,7 +2,7 @@ import { Hero, SearchBar, CustomFilter, CarCard } from "@/components"
 import { fuels, yearsOfProduction } from "@/constants"
 import { HomeProps } from "@/types"
 import { fetchCars } from "@/utils"
-
+import { ShowMore } from "@/components"
 export default async function Home({ searchParams }: HomeProps) {
   // const allCars = await fetchCars()
   const allCars = await fetchCars({
@@ -37,6 +37,7 @@ export default async function Home({ searchParams }: HomeProps) {
                 <CarCard car={car} key={car} />
               ))}
             </div>
+            <ShowMore />
           </section>
         ) : (
           <div className="home__error-container">
