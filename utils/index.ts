@@ -1,4 +1,9 @@
+// "use client"
+
 import { CarProps, FilterProps } from "@/types"
+
+// Minimal `process.env` declaration for environments where Node types aren't loaded
+declare const process: { env: { NEXT_PUBLIC_IMAGIN_API_KEY?: string } }
 /*
 export async function fetchCars() {
   const headers = {
