@@ -3,12 +3,12 @@ import { useEffect, useState } from "react"
 
 import { Hero, SearchBar, CustomFilter, CarCard } from "@/components"
 import { fuels, yearsOfProduction } from "@/constants"
-import { HomeProps } from "@/types"
+import { CarProps, HomeProps } from "@/types"
 import { fetchCars } from "@/utils"
 import { ShowMore } from "@/components"
 import Image from "next/image"
 export default function Home() {
-  const [allCars, setAllCars] = useState([])
+  const [allCars, setAllCars] = useState<CarProps[]>([])
   const [loading, setLoading] = useState(false)
 
   // search sates
@@ -51,11 +51,17 @@ export default function Home() {
         <div className="home__filters">
           <SearchBar setManufacturer={setManuFacturer} setModel={setModel} />
           <div className="home__filter-container">
-            <CustomFilter title="fuel" options={fuels} setFilter={setFuel} />
+            <CustomFilter
+              title="fuel"
+              options={fuels}
+              setFilter={(option) => setFuel(option.value)}
+            />
             <CustomFilter
               title="year"
               options={yearsOfProduction}
-              setFilter={setYear}
+              setFilter={(option) =>
+                setYear(option.value ? Number(option.value) : 2022)
+              }
             />
           </div>
         </div>
@@ -64,7 +70,10 @@ export default function Home() {
           <section>
             <div className="home__cars-wrapper">
               {allCars.map((car) => (
-                <CarCard car={car} key={car} />
+                <CarCard
+                  car={car}
+                  key={`${car.make}-${car.model}-${car.year}-${car.fuel_type}`}
+                />
               ))}
             </div>
             {loading && (
@@ -78,16 +87,12 @@ export default function Home() {
                 />
               </div>
             )}
-            <ShowMore
-              pageNumber={limit / 10}
-              isNext={limit > allCars.length}
-              setLimit={setLimit}
-            />
+            <ShowMore pageNumber={limit / 10} isNext={limit > allCars.length} />
           </section>
         ) : (
           <div className="home__error-container">
             <h2 className="text-black text-x1 font-bold">Oops, no results</h2>
-            <p>{allCars.message}</p>
+            <p>Try changing the search filters to find more cars.</p>
           </div>
         )}
       </div>
