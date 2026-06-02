@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚗 AutoHub - Full Stack Car Marketplace
 
-## Getting Started
+AutoHub is a modern full-stack car marketplace platform that allows users to discover, search, compare, and manage vehicle listings through a clean and responsive interface. The application is built using industry-standard technologies and follows scalable architecture practices suitable for real-world production environments.
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 👤 User Features
+- User registration and authentication
+- Secure JWT-based login system
+- Browse and search vehicle listings
+- Advanced filtering and sorting
+- Detailed vehicle information pages
+- Save vehicles to favorites
+- Submit ratings and reviews
+- Responsive design for all devices
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 🏪 Seller Features
+- Create, update, and delete vehicle listings
+- Upload and manage vehicle images
+- Seller dashboard
+- Inventory management
+- Manage customer inquiries
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 🛠️ Admin Features
+- User management
+- Vehicle listing moderation
+- Platform analytics
+- Content management
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🏗️ Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+### Frontend
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Authentication & Security
+- JWT Authentication
+- bcrypt Password Hashing
+- Role-Based Access Control
+- Protected Routes
 
-## Deploy on Vercel
+### Additional Tools
+- Cloudinary (Image Storage)
+- REST API
+- ESLint
+- Prettier
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## 🎯 Future Enhancements
+
+- Real-time messaging between buyers and sellers
+- Vehicle comparison tool
+- Payment gateway integration
+- AI-powered vehicle recommendations
+- Advanced analytics dashboard
+- Mobile application support
+
+---
+
+## 📚 Learning Outcomes
+
+This project demonstrates practical experience with:
+
+- Full-Stack Application Development
+- RESTful API Design
+- Authentication & Authorization
+- Database Modeling
+- State Management
+- Responsive UI Development
+- Scalable Software Architecture
+- TypeScript Best Practices
+
+---
+
+## 👨‍💻 Author
+
+**Naol Meseret**
+
+Software Engineer | Full-Stack Developer
+
+If you found this project helpful, feel free to star the repository and contribute.
