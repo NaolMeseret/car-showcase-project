@@ -17,9 +17,15 @@ const SearchButton = ({ otherClasses }: { otherClasses?: string }) => (
   </button>
 )
 
-const SearchBar = () => {
-  const [manufacturer, setManufacturer] = useState("")
-  const [model, setModel] = useState("")
+const SearchBar = ({
+  setManufacturer,
+  setModel,
+}: {
+  setManufacturer: (value: string) => void
+  setModel: (value: string) => void
+}) => {
+  const [searchManufacturer, setSearchManufacturer] = useState("")
+  const [searchModel, setSearchModel] = useState("")
   const router = useRouter()
 
   const updateSearchParams = (model: string, manufacturer: string) => {
@@ -41,11 +47,11 @@ const SearchBar = () => {
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    if (manufacturer.trim() === "" && model.trim() === "") {
+    if (searchManufacturer.trim() === "" && searchModel.trim() === "") {
       return alert("Please enter a manufacturer or model to search.")
     }
 
-    updateSearchParams(model, manufacturer)
+    updateSearchParams(searchModel, searchManufacturer)
   }
 
   return (
@@ -53,8 +59,8 @@ const SearchBar = () => {
       {/* Manufacturer input */}
       <div className="searchbar__item">
         <SearchManufacturer
-          manufacturer={manufacturer}
-          setManuFacturer={(value) => setManufacturer(value || "")}
+          selected={searchManufacturer}
+          setSelected={(value) => setSearchManufacturer(value || "")}
         />
         {/* Small screens only — search button after manufacturer */}
         <SearchButton otherClasses="sm:hidden" />
@@ -72,8 +78,8 @@ const SearchBar = () => {
         <input
           type="text"
           name="model"
-          value={model}
-          onChange={(e) => setModel(e.target.value)}
+          value={searchModel}
+          onChange={(e) => setSearchModel(e.target.value)}
           placeholder="Tiguan"
           className="searchbar__input"
         />

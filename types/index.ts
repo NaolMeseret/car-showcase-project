@@ -11,8 +11,8 @@ export interface CustomButtonProps {
 }
 
 export interface SearchManuFacturerProps {
-  manufacturer: string
-  setManuFacturer: (manufacturer: string | null) => void
+  selected: string
+  setSelected: (manufacturer: string | null) => void
 }
 
 export interface CarProps {
@@ -48,6 +48,7 @@ export interface OptionProps {
 export interface customFilterProps {
   title: string
   options: OptionProps[]
+  setFilter: (option: OptionProps) => void
 }
 
 export interface ShowMoreProps {

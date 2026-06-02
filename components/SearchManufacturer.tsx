@@ -8,8 +8,8 @@ import { manufacturers } from "@/constants"
 import { SearchManuFacturerProps } from "@/types"
 
 const SearchManufacturer = ({
-  manufacturer,
-  setManuFacturer,
+  selected,
+  setSelected,
 }: SearchManuFacturerProps) => {
   const [query, setQuery] = useState("")
 
@@ -25,10 +25,7 @@ const SearchManufacturer = ({
 
   return (
     <div className="search-manufacturer">
-      <Combobox
-        value={manufacturer}
-        onChange={(value) => setManuFacturer(value || "")}
-      >
+      <Combobox value={selected} onChange={(value) => setSelected(value || "")}>
         <div className="relative w-full">
           {/* <div className="relative w-full cursor-default overflow-visible rounded-lg bg-white text-left shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75 focus-visible:ring-offset-2 focus-visible:ring-offset-teal-300 sm:text-sm"> */}
           {/* Button for the combobox. Click on the icon to see the complete dropdown */}

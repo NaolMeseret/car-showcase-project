@@ -1,17 +1,43 @@
+"use client"
+import { useEffect, useState } from "react"
+
 import { Hero, SearchBar, CustomFilter, CarCard } from "@/components"
 import { fuels, yearsOfProduction } from "@/constants"
 import { HomeProps } from "@/types"
 import { fetchCars } from "@/utils"
 import { ShowMore } from "@/components"
-export default async function Home({ searchParams }: HomeProps) {
-  // const allCars = await fetchCars()
-  const allCars = await fetchCars({
-    manufacturer: searchParams.manufacturer || "",
-    year: searchParams.year || 2022,
-    model: searchParams.model || "",
-    limit: searchParams.limit || 10,
-    fuel: searchParams.fuel || "",
-  })
+import Image from "next/image"
+export default function Home() {
+  const [allCars, setAllCars] = useState([])
+  const [loading, setLoading] = useState(false)
+
+  // search sates
+  const [manufacturer, setManuFacturer] = useState("")
+  const [model, setModel] = useState("")
+  // filter states
+  const [fuel, setFuel] = useState("")
+  const [year, setYear] = useState(2022)
+  // pagination state
+  const [limit, setLimit] = useState(10)
+  const getCars = async () => {
+    setLoading(true)
+
+    try {
+      const result = await fetchCars({
+        manufacturer: manufacturer || "",
+        year: year || 2022,
+        model: model || "",
+        limit: limit || 10,
+        fuel: fuel || "",
+      })
+      setAllCars(result)
+    } catch (error) {
+      console.log(error)
+    } finally {
+      setLoading(false)
+    }
+  }
+  useEffect(() => {}, [manufacturer, model, fuel, year, limit])
 
   const isDataEmpty = !Array.isArray(allCars) || allCars.length < 0 || !allCars
   return (
@@ -23,23 +49,39 @@ export default async function Home({ searchParams }: HomeProps) {
           <p>Explore the cars you might like</p>
         </div>
         <div className="home__filters">
-          <SearchBar />
+          <SearchBar setManufacturer={setManuFacturer} setModel={setModel} />
           <div className="home__filter-container">
-            <CustomFilter title="fuel" options={fuels} />
-            <CustomFilter title="year" options={yearsOfProduction} />
+            <CustomFilter title="fuel" options={fuels} setFilter={setFuel} />
+            <CustomFilter
+              title="year"
+              options={yearsOfProduction}
+              setFilter={setYear}
+            />
           </div>
         </div>
         {/* CAR CARD SECTION */}
-        {!isDataEmpty ? (
+        {allCars.length > 0 ? (
           <section>
             <div className="home__cars-wrapper">
               {allCars.map((car) => (
                 <CarCard car={car} key={car} />
               ))}
             </div>
+            {loading && (
+              <div className="mt-16 w-full flex-center">
+                <Image
+                  src="/loader.svg"
+                  alt="loader"
+                  width={100}
+                  height={100}
+                  className="object-contain"
+                />
+              </div>
+            )}
             <ShowMore
-              pageNumber={(searchParams.limit || 10) / 10}
-              isNext={(searchParams.limit || 10) > allCars.length}
+              pageNumber={limit / 10}
+              isNext={limit > allCars.length}
+              setLimit={setLimit}
             />
           </section>
         ) : (
